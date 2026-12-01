@@ -110,31 +110,41 @@ public class BibicletaRepository {
         return resp;
     }
     public ArrayList obtenerBicicletas() throws SQLException {
-        ArrayList<Bicicleta>bicicletas=new ArrayList<>();
+        ArrayList<Bicicleta> bicicletas = new ArrayList<>();
         try {
-            coneLocal=new Conexion().getCone();
-            String sql= "UPDATE * FROM bicicleta";
-            PreparedStatement ps=coneLocal.prepareStatement(sql);
-            ResultSet rs=ps.executeQuery();
+            coneLocal = new Conexion().getCone();
+            String sql = "UPDATE * FROM bicicleta";
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
 
+            Bicicleta b=null;
             while (rs.next()) {
-                Bicicleta b;
+
+                int id=b.getId();
                 String codigo = b.getCodigo();
                 String tipo = b.getTipo();
                 int anioFabricacion = b.getAnioFabricacion();
                 double peso = b.getPeso();
-            /*
-            if(b.getTipo().equals("BicicletaElectrica") ){
-               int autonomiaKm =
-               boolean bateriaCertificada=
-               boolean garantiaExtendida=
-            }*/
+
+                if (b.getTipo().equals("BicicletaElectrica")) {
+                    int autonomiaKm = 1;
+                    boolean bateriaCertificada =true;
+                    boolean garantiaExtendida =true;
+                    b=new BicicletaElectrica(id,codigo,anioFabricacion,peso,autonomiaKm,bateriaCertificada,garantiaExtendida);
+                } else if (b.getTipo().equals("BicicletaMontaya")) {
+                    int suspensiones=1;
+                    b=new BicicletaMontanya(id,codigo,anioFabricacion,peso,suspensiones);
+                }
+                bicicletas.add(b);
             }
-            }catch (Exception ex) {
-            System.err.println(ex.getMessage());;
-        }finally {
-            coneLocal.close();}
-        return bicicletas;
+        }catch(Exception ex){
+                System.err.println(ex.getMessage());
+
+            }finally{
+                coneLocal.close();
+            }
+            return bicicletas;
+        }
     }
     /* ↑ Fin de tu código ↑ */
-}
+

@@ -84,8 +84,10 @@ public class BicicletaController {
             boolean resp=new BibicletaRepository().agregarBicicleta(b);
             if(resp){
                 mostrarMensaje("Bicicleta agregada!");
-                limpiar();
                 cargarTabla();
+                limpiar();
+
+
             }else {
                 mostrarMensaje("Bicicleta no agregada!!");
             }
