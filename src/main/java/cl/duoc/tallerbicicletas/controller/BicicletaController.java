@@ -3,6 +3,8 @@ package cl.duoc.tallerbicicletas.controller;
 import cl.duoc.tallerbicicletas.model.Bicicleta;
 import cl.duoc.tallerbicicletas.model.BicicletaElectrica;
 import cl.duoc.tallerbicicletas.model.BicicletaMontanya;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -43,7 +45,7 @@ public class BicicletaController {
     @FXML
     private void initialize() {
         /*algo por aquí?*/
-
+        cargarTabla();
         /* ↑ ↑ ↑ ↑ ↑ ↑ ↑ */
         comboBoxTipo.getItems().setAll("Eléctrica", "Montaña");
         comboBoxTipo.setOnAction(e -> {
@@ -179,12 +181,19 @@ public class BicicletaController {
     }
 
     public void cargarTabla() {
-        tableColumnId.setCellValueFactory(new PropertyValueFactory<>("id"));
-        tableColumnTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
-        tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
-        tableColumnAnio.setCellValueFactory(new PropertyValueFactory<>("anioFabricacion"));
-        tableColumnPeso.setCellValueFactory(new PropertyValueFactory<>("peso"));
-        tableColumnCosto.setCellValueFactory(new PropertyValueFactory<>("costo"));
+        try {
+            tableColumnId.setCellValueFactory(new PropertyValueFactory<>("id"));
+            tableColumnTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+            tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+            tableColumnAnio.setCellValueFactory(new PropertyValueFactory<>("anioFabricacion"));
+            tableColumnPeso.setCellValueFactory(new PropertyValueFactory<>("peso"));
+            tableColumnCosto.setCellValueFactory(new PropertyValueFactory<>("costo"));
+
+            //ObservableList<Bicicleta>bicicletas= FXCollections.observableArrayList(new BicicletaRepository.)
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());;
+        }
+
         /* ↓ Inicio de tu código ↓ */
 
         /* ↑ Fin de tu código ↑ */
