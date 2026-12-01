@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.tallerbicicletas.controller.BicicletaController">
+    <center>
+        <Pane prefHeight="422.0" prefWidth="650.0" BorderPane.alignment="CENTER">
+            <children>
+                <Label fx:id="labelTitulo" layoutX="28.0" layoutY="6.0" text="Taller de Bicicletas - Registro de mantenciones">
+                    <font>
+                        <Font name="System Bold" size="17.0" />
+                    </font>
+                </Label>
+                <Label fx:id="labelId" layoutX="19.0" layoutY="36.0" text="ID bicicleta" />
+                <Label fx:id="labelTipo" layoutX="19.0" layoutY="66.0" text="Tipo" />
+                <Label fx:id="labelCodigo" layoutX="19.0" layoutY="96.0" text="Código" />
+                <Label fx:id="labelAnio" layoutX="19.0" layoutY="126.0" text="Año fabricación" />
+                <Label fx:id="labelPeso" layoutX="19.0" layoutY="156.0" text="Peso (kg)" />
+                <Label fx:id="labelElectrica" layoutX="28.0" layoutY="187.0" text="Datos bicicleta eléctrica">
+                    <font>
+                        <Font name="System Bold" size="13.0" />
+                    </font>
+                </Label>
+                <Label fx:id="labelAutonomia" layoutX="19.0" layoutY="212.0" text="Autonomía (km)" />
+                <Label fx:id="labelMontanya" layoutX="28.0" layoutY="287.0" text="Datos bicicleta de montaña">
+                    <font>
+                        <Font name="System Bold" size="13.0" />
+                    </font>
+                </Label>
+                <Label fx:id="labelSuspensiones" layoutX="28.0" layoutY="312.0" text="Suspensiones" />
+                <Label fx:id="labelMensaje" layoutX="26.0" layoutY="376.0" prefHeight="17.0" prefWidth="600.0" text="Mensaje de estado" />
+                <Separator layoutX="13.0" layoutY="183.0" prefHeight="3.0" prefWidth="200.0" />
+                <Separator layoutX="16.0" layoutY="282.0" prefHeight="3.0" prefWidth="189.0" />
+                <Separator layoutX="18.0" layoutY="336.0" prefHeight="6.0" prefWidth="189.0" />
+                <TableView fx:id="tableViewBicicletas" layoutX="220.0" layoutY="44.0" prefHeight="285.0" prefWidth="420.0">
+                    <columns>
+                        <TableColumn fx:id="tableColumnId" prefWidth="35.0" text="ID" />
+                        <TableColumn fx:id="tableColumnTipo" prefWidth="100.0" text="Tipo" />
+                        <TableColumn fx:id="tableColumnCodigo" prefWidth="65.0" text="Código" />
+                        <TableColumn fx:id="tableColumnAnio" prefWidth="65.0" text="Año" />
+                        <TableColumn fx:id="tableColumnPeso" prefWidth="65.0" text="Peso" />
+                        <TableColumn fx:id="tableColumnCosto" prefWidth="90.0" text="Costo" />
+                    </columns>
+                </TableView>
+                <TextField fx:id="textFieldId" editable="false" layoutX="109.0" layoutY="30.0" prefHeight="25.0" prefWidth="102.0" />
+                <ComboBox fx:id="comboBoxTipo" layoutX="109.0" layoutY="59.0" prefHeight="25.0" prefWidth="102.0" />
+                <TextField fx:id="textFieldCodigo" layoutX="109.0" layoutY="92.0" prefHeight="25.0" prefWidth="102.0" />
+                <TextField fx:id="textFieldAnio" layoutX="109.0" layoutY="122.0" prefHeight="25.0" prefWidth="100.0" />
+                <TextField fx:id="textFieldPeso" layoutX="109.0" layoutY="153.0" prefHeight="25.0" prefWidth="101.0" />
+                <TextField fx:id="textFieldAutonomia" disable="true" layoutX="112.0" layoutY="208.0" prefHeight="25.0" prefWidth="97.0" />
+                <CheckBox fx:id="checkBoxBateriaCertificada" disable="true" layoutX="28.0" layoutY="237.0" mnemonicParsing="false" text="Batería certificada" />
+                <CheckBox fx:id="checkBoxGarantia" disable="true" layoutX="28.0" layoutY="257.0" mnemonicParsing="false" text="Garantía extendida" />
+                <TextField fx:id="textFieldSuspensiones" disable="true" layoutX="109.0" layoutY="308.0" prefHeight="25.0" prefWidth="97.0" />
+                <Button fx:id="buttonGuardar" layoutX="18.0" layoutY="347.0" mnemonicParsing="false" onAction="#guardarBicicleta" prefHeight="25.0" prefWidth="76.0" text="Guardar" />
+                <Button fx:id="buttonModificar" disable="true" layoutX="106.0" layoutY="347.0" mnemonicParsing="false" onAction="#modificarBicicleta" prefHeight="25.0" prefWidth="76.0" text="Modificar" />
+                <Button fx:id="buttonBuscar" layoutX="259.0" layoutY="340.0" mnemonicParsing="false" onAction="#buscarBicicleta" prefHeight="25.0" prefWidth="76.0" text="Buscar" />
+                <Button fx:id="buttonEliminar" layoutX="354.0" layoutY="340.0" mnemonicParsing="false" onAction="#eliminarBicicleta" prefHeight="25.0" prefWidth="76.0" text="Eliminar" />
+            </children>
+        </Pane>
+    </center>
+</BorderPane>
