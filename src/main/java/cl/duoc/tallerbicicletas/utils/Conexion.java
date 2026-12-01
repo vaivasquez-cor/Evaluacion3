@@ -9,7 +9,7 @@ public class Conexion {
 
     public Conexion(){
         try {
-            String url="jbdc:mysql://localhost:3306/taller";
+            String url="jdbc:mysql://localhost:3306/taller";
             String user="root";
             String pas="";
             cone= DriverManager.getConnection(url,user,pas);

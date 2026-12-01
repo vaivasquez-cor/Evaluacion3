@@ -3,6 +3,7 @@ package cl.duoc.tallerbicicletas.controller;
 import cl.duoc.tallerbicicletas.model.Bicicleta;
 import cl.duoc.tallerbicicletas.model.BicicletaElectrica;
 import cl.duoc.tallerbicicletas.model.BicicletaMontanya;
+import cl.duoc.tallerbicicletas.repository.BibicletaRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -80,7 +81,14 @@ public class BicicletaController {
                 b = new BicicletaMontanya(codigo, anio, peso, suspensiones);
             }
             /* ↓ Inicio de tu código ↓ */
-
+            boolean resp=new BibicletaRepository().agregarBicicleta(b);
+            if(resp){
+                mostrarMensaje("Bicicleta agregada!");
+                limpiar();
+                cargarTabla();
+            }else {
+                mostrarMensaje("Bicicleta no agregada!!");
+            }
             /* ↑ Fin de tu código ↑ */
 
         } catch (NumberFormatException ex) {
@@ -114,7 +122,14 @@ public class BicicletaController {
                 b = new BicicletaMontanya(id, codigo, anio, peso, suspensiones);
             }
             /* ↓ Inicio de tu código ↓ */
-
+            boolean resp=new BibicletaRepository().modificarBicicleta(b);
+            if(resp){
+                mostrarMensaje("Bicicleta agregada!");
+                limpiar();
+                cargarTabla();
+            }else {
+                mostrarMensaje("Bicicleta no agregada!!");
+            }
             /* ↑ Fin de tu código ↑ */
             buttonModificar.setDisable(true);
             buttonGuardar.setDisable(false);
@@ -154,7 +169,14 @@ public class BicicletaController {
             }
             int id = b.getId();
             /* ↓ Inicio de tu código ↓ */
-
+            boolean resp=new BibicletaRepository().eliminarBicicleta(id);
+            if(resp){
+                mostrarMensaje("Bicicleta agregada!");
+                limpiar();
+                cargarTabla();
+            }else {
+                mostrarMensaje("Bicicleta no agregada!!");
+            }
             /* ↑ Fin de tu código ↑ */
         } catch (Exception ex) {
             mostrarMensaje(ex.getMessage());
@@ -189,7 +211,8 @@ public class BicicletaController {
             tableColumnPeso.setCellValueFactory(new PropertyValueFactory<>("peso"));
             tableColumnCosto.setCellValueFactory(new PropertyValueFactory<>("costo"));
 
-            //ObservableList<Bicicleta>bicicletas= FXCollections.observableArrayList(new BicicletaRepository.)
+            ObservableList<Bicicleta>data= FXCollections.observableArrayList(new BibicletaRepository().obtenerBicicletas());
+            tableViewBicicletas.setItems(data);
         } catch (Exception ex) {
             System.err.println(ex.getMessage());;
         }

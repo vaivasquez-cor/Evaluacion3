@@ -6,10 +6,8 @@ import cl.duoc.tallerbicicletas.model.BicicletaMontanya;
 import cl.duoc.tallerbicicletas.utils.Conexion;
 
 import java.lang.reflect.Type;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Types;
+import java.sql.*;
+import java.util.ArrayList;
 
 public class BibicletaRepository {
     /* ↓ Inicio de tu código ↓ */
@@ -19,32 +17,124 @@ public class BibicletaRepository {
 
     public boolean agregarBicicleta(Bicicleta b) throws SQLException {
         boolean resp=false;
-        coneLocal=new Conexion().getCone();
-        String sql="INSERT INTO bicicleta VALUES(null,?,?,?,?,?,?,?,?)";//SON9 8 mas null
-        PreparedStatement ps=coneLocal.prepareStatement(sql);
-        ps.setString(1,b.getTipo());
-        ps.setString(2,b.getCodigo());
-        ps.setInt(3,b.getAnioFabricacion());
-        ps.setDouble(4,b.getPeso());
+        try {
 
-        if (b instanceof BicicletaElectrica e){
-            //ps.setString(5,"BicicletaElectrica");
-            ps.setInt(5,e.getAutonomiaKm());
-            ps.setBoolean(6,e.isBateriaCertificada());
-            ps.setBoolean(7,e.tieneGarantiaExtendida());
-            ps.setNull(8, Types.INTEGER);
-        }else if(b instanceof BicicletaMontanya m){
-            ps.setInt(5,m.getSuspensiones());
-            ps.setNull(6,Types.INTEGER);
-            ps.setNull(7,Types.BOOLEAN);
-            ps.setNull(8,Types.BOOLEAN);
-        }
-        int i= ps.executeUpdate();
-        if(i==1){
-            resp=true;
-        }
+            coneLocal=new Conexion().getCone();
+            String sql="INSERT INTO bicicleta VALUES(null,?,?,?,?,?,?,?,?)";//SON9 8 mas null
+            PreparedStatement ps=coneLocal.prepareStatement(sql);
+            ps.setString(1,b.getTipo());
+            ps.setString(2,b.getCodigo());
+            ps.setInt(3,b.getAnioFabricacion());
+            ps.setDouble(4,b.getPeso());
 
+            if (b instanceof BicicletaElectrica e){
+                //ps.setString(5,"BicicletaElectrica");
+                ps.setInt(5,e.getAutonomiaKm());
+                ps.setBoolean(6,e.isBateriaCertificada());
+                ps.setBoolean(7,e.tieneGarantiaExtendida());
+                ps.setNull(8, Types.INTEGER);
+            }else if(b instanceof BicicletaMontanya m){
+                ps.setInt(5,m.getSuspensiones());
+                ps.setNull(6,Types.INTEGER);
+                ps.setNull(7,Types.BOOLEAN);
+                ps.setNull(8,Types.BOOLEAN);
+            }
+            int i= ps.executeUpdate();
+            if(i==1){
+                resp=true;
+            }
+
+
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());;
+        }finally {
+            coneLocal.close();
+        }
         return resp;
+    }
+
+    public boolean modificarBicicleta(Bicicleta b) throws SQLException {
+        boolean resp=false;
+        try {
+
+            coneLocal=new Conexion().getCone();
+            String sql="UPDATE bicicleta SET tipo=?,codigo=?,anioFabricacion=?,peso=?,autonomiaKm=?,bateriaCertificada=?,garantiaExtendida=?,suspensiones=? WHERE id=?";//SON9 8 mas null
+            PreparedStatement ps=coneLocal.prepareStatement(sql);
+            ps.setString(1,b.getTipo());
+            ps.setString(2,b.getCodigo());
+            ps.setInt(3,b.getAnioFabricacion());
+            ps.setDouble(4,b.getPeso());
+
+            if (b instanceof BicicletaElectrica e){
+                //ps.setString(5,"BicicletaElectrica");
+                ps.setInt(5,e.getAutonomiaKm());
+                ps.setBoolean(6,e.isBateriaCertificada());
+                ps.setBoolean(7,e.tieneGarantiaExtendida());
+                ps.setNull(8, Types.INTEGER);
+            }else if(b instanceof BicicletaMontanya m){
+                ps.setInt(5,m.getSuspensiones());
+                ps.setNull(6,Types.INTEGER);
+                ps.setNull(7,Types.BOOLEAN);
+                ps.setNull(8,Types.BOOLEAN);
+            }
+            int i= ps.executeUpdate();
+            if(i==1){
+                resp=true;
+            }
+
+
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());;
+        }finally {
+            coneLocal.close();
+        }return resp;
+    }
+    public boolean eliminarBicicleta(int id) throws SQLException {
+
+        boolean resp=false;
+        try {
+            coneLocal=new Conexion().getCone();
+            String sql="DELETE FROM bicicleta WHERE id=?";//SON9 8 mas null
+            PreparedStatement ps=coneLocal.prepareStatement(sql);
+            ps.setInt(1,id);
+
+            int i= ps.executeUpdate();
+            if(i==1){
+                resp=true;
+            }
+        }catch (Exception ex) {
+            System.err.println(ex.getMessage());;
+        }finally {
+            coneLocal.close();
+        }
+        return resp;
+    }
+    public ArrayList obtenerBicicletas() throws SQLException {
+        ArrayList<Bicicleta>bicicletas=new ArrayList<>();
+        try {
+            coneLocal=new Conexion().getCone();
+            String sql= "UPDATE * FROM bicicleta";
+            PreparedStatement ps=coneLocal.prepareStatement(sql);
+            ResultSet rs=ps.executeQuery();
+
+            while (rs.next()) {
+                Bicicleta b;
+                String codigo = b.getCodigo();
+                String tipo = b.getTipo();
+                int anioFabricacion = b.getAnioFabricacion();
+                double peso = b.getPeso();
+            /*
+            if(b.getTipo().equals("BicicletaElectrica") ){
+               int autonomiaKm =
+               boolean bateriaCertificada=
+               boolean garantiaExtendida=
+            }*/
+            }
+            }catch (Exception ex) {
+            System.err.println(ex.getMessage());;
+        }finally {
+            coneLocal.close();}
+        return bicicletas;
     }
     /* ↑ Fin de tu código ↑ */
 }
